@@ -1,0 +1,18 @@
+{
+  "$schema": "https://deno.land/x/deno/cli/schemas/config-file.v1.json",
+  "name": "html-tester",
+  "version": "0.0.0",
+  "description": "Standalone MiraBridge Phone for Dynamics 365 v2 without backend integration.",
+  "nodeModulesDir": "auto",
+  "imports": {},
+  "fmt": { "lineWidth": 120 },
+  "exports": { ".": "./src/mod.ts" },
+  "compilerOptions": { "lib": ["deno.window", "dom"] },
+  "tasks": {
+    "dev": "deno run -A --lock=deno.lock scripts/dev.ts",
+    "build": "deno run -A --lock=deno.lock scripts/build.ts",
+    "build:watch": "deno run -A --lock=deno.lock npm:vite build --watch",
+    "preview": "deno run -A --lock=deno.lock scripts/preview.ts",
+    "serve": "deno run --allow-net --allow-read=./dist server.ts"
+  }
+}
